@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NCHM Consultation Workshop – Manuals, QMS &amp; Planning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#14213d;--mute:#5b6678;--line:#dde3ec;--brand:#0b4f8a;--brand2:#0e8c8c;--gold:#c8901a;--bad:#b3261e;--ok:#1b7a4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#18202e;--ink:#e8edf5;--mute:#9aa6b8;--line:#2a3547;--brand:#5aa9f0;--brand2:#47c4c4;--gold:#e3b04b;--bad:#f2837c;--ok:#5fd39a}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#18202e;--ink:#e8edf5;--mute:#9aa6b8;--line:#2a3547;--brand:#5aa9f0;--brand2:#47c4c4;--gold:#e3b04b;--bad:#f2837c;--ok:#5fd39a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0b3a66,#0e7c86);color:#fff;padding:22px 16px 18px}
+header .w,main,nav .w{max-width:1000px;margin:0 auto}
+header small{opacity:.8;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header h1{margin:4px 0 6px;font-size:clamp(20px,4vw,28px);line-height:1.25}
+header p{margin:0;opacity:.9}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;overflow-x:auto;padding:0 8px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:13px 14px;font:600 14px system-ui;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--brand);border-color:var(--gold)}
+main{padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+h2{margin:0 0 4px;font-size:22px}h3{margin:0 0 8px;font-size:16px}
+.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
+.pill.new{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.gap{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:600 14px system-ui;cursor:pointer;text-decoration:none;margin-top:12px}
+html[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#0b1220}
+.btn.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.btn.sm{padding:5px 10px;font-size:13px;margin:0}
+.btn.del{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.item .t{flex:1;min-width:200px}.item b{display:block}
+.meta{color:var(--mute);font-size:13px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.admin{border-left:4px solid var(--gold)}
+.note{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:8px;padding:10px 12px;font-size:14px}
+.msg{margin-top:10px;font-size:14px}.err{color:var(--bad)}.okc{color:var(--ok)}
+.ph{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.ph figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph img{width:100%;height:160px;object-fit:cover;display:block}
+.ph figcaption{padding:8px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.empty{color:var(--mute);text-align:center;padding:22px}
+ol,ul{padding-left:20px;margin:6px 0}
+tr.brk td{color:var(--mute);font-style:italic}
+.nw{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="w">
+<small>National Center for Hydrology and Meteorology · Royal Government of Bhutan</small>
+<h1>Consultation Workshop on Manual Development &amp; Revision, QMS Strengthening, FY 2026–27 Mid-Term Review and FY 2027–28 Activity Planning</h1>
+<p>A shared space for the Technical Standard and Research Division and the Service Divisions of NCHM.</p>
+</div></header>
+<nav><div class="w" id="tabs"></div></nav>
+<main>
+<div id="status" class="note" style="display:none;margin-bottom:14px"></div>
+
+<section id="intro">
+<h2>Introduction</h2>
+<p class="sub">Why we are meeting and what we hope to leave with.</p>
+<div class="card" id="glance"></div>
+<div id="annList"></div>
+<div id="introAdmin" class="card admin" style="display:none"><h3>Admin · Front page</h3>
+<div class="row"><div><label for="evs">First day of workshop</label><input id="evs" type="date"></div><div><label for="evv">Venue</label><input id="evv"></div><div><label for="evc">Google Calendar link (https, optional)</label><input id="evc" placeholder="Public calendar or event link"></div></div>
+<button class="btn" id="evSave">Save details</button><div id="evMsg" class="msg"></div>
+<label for="anT">Post an announcement</label><textarea id="anT" placeholder="Shown at the top of the front page for everyone"></textarea>
+<button class="btn" id="anAdd">Post announcement</button><div id="anMsg" class="msg"></div></div>
+<div class="card"><h3>Workshop purpose</h3>
+<p>Experts from the Technical Standard and Research Division (TSRD) and the Service Divisions of NCHM come together to review and revise existing manuals and standard operating procedures (SOPs), so that they match current operational requirements and the technical standards that apply to our work, including the Aviation Meteorological Services.</p></div>
+<div class="grid">
+<div class="card"><h3>1 · Manual development &amp; revision</h3><p class="meta">Review existing manuals, draft new ones, and agree on what must be updated, merged or retired.</p></div>
+<div class="card"><h3>2 · QMS strengthening</h3><p class="meta">Check documented procedures against the Quality Management System, and close gaps in records, review cycles and document control.</p></div>
+<div class="card"><h3>3 · FY 2026–27 mid-term review</h3><p class="meta">Take stock of progress against planned activities and identify what needs adjusting.</p></div>
+<div class="card"><h3>4 · FY 2027–28 activity planning</h3><p class="meta">Agree priority activities for manual work, standards alignment and QMS follow-up.</p></div>
+</div>
+<div class="card"><h3>Objectives</h3><ul>
+<li>Review current manuals and SOPs against operational needs and applicable national and international technical standards.</li>
+<li>Identify gaps, inconsistencies and improvement opportunities across divisions, including Aviation Meteorological Services.</li>
+<li>Develop and finalise revised and new manuals, with clear ownership and version control.</li>
+<li>Strengthen the QMS through consistent documentation and review practice.</li>
+<li>Reach consensus on the FY 2027–28 activity plan.</li>
+</ul></div>
+<div class="card"><h3>How to use this portal</h3><ol>
+<li>Open the <b>Participants</b> tab and sign in with the username and password given to you by the workshop secretariat.</li>
+<li>Read the <b>Presentations</b> and open the <b>Manuals</b> under review.</li>
+<li>Log any gap or suggested improvement against a manual so that everyone can see and build on it.</li>
+<li>Share your overall views in the <b>Feedback</b> form, and see the workshop in <b>Photos</b>.</li></ol></div>
+</section>
+
+<section id="agenda">
+<h2>Tentative agenda</h2><p class="sub" id="agSub"></p>
+<div class="acts" id="agTools" style="margin-bottom:14px"></div>
+<div id="agAdmin" class="card admin" style="display:none"><h3>Admin · Add or edit a session</h3>
+<div id="agSeedBox" class="note" style="display:none;margin-bottom:8px">You are viewing the built-in tentative agenda. <button class="btn sm" id="agSeed" style="margin-left:8px">Save it to the portal to start editing</button></div>
+<div class="row"><div><label for="ag_d">Day</label><select id="ag_d"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div><label for="ag_s">Start</label><input id="ag_s" type="time"></div><div><label for="ag_e">End</label><input id="ag_e" type="time"></div>
+<div><label for="ag_k">Type</label><select id="ag_k"><option value="s">Session</option><option value="b">Break</option></select></div></div>
+<label for="ag_t">Session title</label><input id="ag_t"><label for="ag_f">Facilitator(s)</label><input id="ag_f">
+<label for="ag_n">Notes / references (links start with https://)</label><textarea id="ag_n"></textarea>
+<div class="acts"><button class="btn" id="agSave">Add session</button><button class="btn alt" id="agCancel" style="display:none">Cancel edit</button></div><div id="agMsg" class="msg"></div></div>
+<div id="agList"></div>
+</section>
+
+<section id="participants">
+<h2>Participants</h2>
+<p class="sub">Sign in to access workshop content.</p>
+<div id="setupBox" class="card admin" style="display:none;max-width:420px"><h3>First-time setup</h3><p class="meta">No administrator exists yet. Create the admin account (username: <b>admin</b>).</p><label for="sp">Choose an admin password (8+ characters)</label><input id="sp" type="password" autocomplete="new-password"><button class="btn" id="setupBtn">Create admin account</button><div id="setupMsg" class="msg"></div></div>
+<div id="loginBox" class="card" style="max-width:420px">
+<h3>Sign in</h3>
+<label for="lu">Username</label><input id="lu" autocomplete="username" autocapitalize="none">
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+<button class="btn" id="loginBtn">Sign in</button>
+<div id="loginMsg" class="msg err"></div>
+</div>
+<div id="whoBox" class="card" style="display:none"><div class="item"><div class="t"><b id="whoName"></b><span class="meta" id="whoDiv"></span></div><button class="btn alt sm" id="logoutBtn">Sign out</button></div></div>
+<div id="partList" class="card" style="display:none"><h3>Registered participants</h3><div class="tw" id="partTbl"></div></div>
+<div id="adminUsers" class="card admin" style="display:none">
+<h3>Admin · Create participant logins</h3>
+<p class="meta">One participant per line: <b>username, Full name, Division</b>. Passwords are generated automatically and shown only once, so copy or download them now.</p>
+<textarea id="bulk" placeholder="tshering.d, Tshering Dorji, Aviation Meteorological Services&#10;karma.w, Karma Wangmo, Technical Standard and Research Division"></textarea>
+<button class="btn" id="createUsers">Create logins</button>
+<div id="credOut"></div>
+</div>
+</section>
+
+<section id="presentations">
+<h2>Presentations</h2><p class="sub">Slides and reference material shared by the organisers.</p>
+<div id="presAdmin" class="card admin" style="display:none">
+<h3>Admin · Add a presentation</h3>
+<div class="row"><div><label for="pt">Title</label><input id="pt"></div><div><label for="ps">Presenter / session</label><input id="ps"></div></div>
+<div class="row"><div><label for="pf">File (PDF, image, text)</label><input id="pf" type="file"></div><div><label for="pl">…or a link (https://)</label><input id="pl" placeholder="Google Drive, SharePoint, YouTube"></div></div>
+<button class="btn" id="pAdd">Add</button><div id="pMsg" class="msg"></div>
+</div>
+<div id="presList"></div>
+</section>
+
+<section id="manuals">
+<h2>Manuals</h2><p class="sub">Reviewed and newly developed manuals, with a shared log of gaps and improvements.</p>
+<div id="manAdmin" class="card admin" style="display:none">
+<h3>Admin · Upload a manual</h3>
+<div class="row"><div><label for="mt">Manual title</label><input id="mt"></div>
+<div><label for="md">Division</label><input id="md" list="divs"></div>
+<div><label for="mv">Version / date</label><input id="mv" placeholder="e.g. v2.0, Dec 2026"></div>
+<div><label for="mst">Status</label><select id="mst"><option>Reviewed</option><option>Newly developed</option><option>Under review</option></select></div></div>
+<div class="row"><div><label for="mf">File (PDF recommended)</label><input id="mf" type="file"></div><div><label for="ml">…or a link (https://)</label><input id="ml" placeholder="For Word files, share a link"></div></div>
+<button class="btn" id="mAdd">Upload</button><div id="mMsg" class="msg"></div>
+</div>
+<div class="row" style="margin-bottom:10px"><div><label for="mfilter">Filter by division</label><select id="mfilter"><option value="">All divisions</option></select></div></div>
+<div id="manList"></div>
+<h2 style="margin-top:26px">Gaps &amp; improvements log</h2>
+<p class="sub">Spot something missing, outdated or misaligned with a standard? Record it here for the group.</p>
+<div class="card"><div class="row">
+<div><label for="gm">Manual</label><select id="gm"></select></div>
+<div><label for="gc">Type</label><select id="gc"><option>Gap</option><option>Improvement</option><option>Error / inconsistency</option><option>Standards alignment (e.g. ICAO/WMO)</option><option>QMS / document control</option></select></div></div>
+<label for="gt">Details</label><textarea id="gt" placeholder="Section or page, what is wrong or missing, and your suggested change"></textarea>
+<button class="btn" id="gAdd">Add to log</button><div id="gMsg" class="msg"></div></div>
+<div id="gapList"></div>
+</section>
+
+<section id="feedback">
+<h2>Feedback</h2><p class="sub">Tell us how the workshop worked and what should happen next.</p>
+<div class="card">
+<div class="row">
+<div><label for="fr1">Relevance of the workshop to my work</label><select id="fr1"><option>5 – Excellent</option><option>4 – Good</option><option>3 – Fair</option><option>2 – Poor</option><option>1 – Very poor</option></select></div>
+<div><label for="fr2">Organisation and facilitation</label><select id="fr2"><option>5 – Excellent</option><option>4 – Good</option><option>3 – Fair</option><option>2 – Poor</option><option>1 – Very poor</option></select></div>
+<div><label for="fr3">Usefulness of this portal</label><select id="fr3"><option>5 – Excellent</option><option>4 – Good</option><option>3 – Fair</option><option>2 – Poor</option><option>1 – Very poor</option></select></div></div>
+<label for="ft1">Which manuals or SOPs most urgently need work?</label><textarea id="ft1"></textarea>
+<label for="ft2">Gaps or improvements you want recorded (including Aviation Meteorological Services)</label><textarea id="ft2"></textarea>
+<label for="ft3">Suggestions for the FY 2027–28 activity plan</label><textarea id="ft3"></textarea>
+<label for="ft4">Any other comments</label><textarea id="ft4"></textarea>
+<label><input type="checkbox" id="fanon" style="width:auto"> Submit without my name</label>
+<button class="btn" id="fSend">Submit feedback</button><div id="fMsg" class="msg"></div></div>
+<div id="fbAdmin" class="card admin" style="display:none"><h3>Admin · Responses (<span id="fbN">0</span>)</h3>
+<button class="btn alt sm" id="fbCsv">Download CSV</button><div id="fbList" style="margin-top:10px"></div></div>
+</section>
+
+<section id="photos">
+<h2>Photos</h2><p class="sub">Moments from the workshop.</p>
+<div id="phAdmin" class="card admin" style="display:none">
+<h3>Admin · Add photos</h3>
+<label for="phf">Images (you can choose several)</label><input id="phf" type="file" accept="image/*" multiple>
+<label for="phc">Caption (optional, applied to all selected)</label><input id="phc">
+<button class="btn" id="phAdd">Upload</button><div id="phMsg" class="msg"></div></div>
+<div class="ph" id="phGrid"></div>
+</section>
+</main>
+<datalist id="divs"><option value="Technical Standard and Research Division"><option value="Aviation Meteorological Services"><option value="Hydrology Services"><option value="Weather and Climate Services"><option value="Cryosphere Services"><option value="Cross-cutting / QMS"></datalist>
+
+<script>
+const $=s=>document.querySelector(s);
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v)}e.append(...k.flat().filter(c=>c!=null));return e};
+const D={agenda:[],settings:[],announcements:[],users:[],presentations:[],manuals:[],gaps:[],photos:[],feedback:[]};
+/* ===== HOSTING CONFIG =====
+   Leave apiKey empty to run in single-browser DEMO mode (nothing is shared between people).
+   For a real shared workshop, paste your Firebase web-app config here (see the setup notes). */
+const CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",appId:""};
+let db=null,assets=null,isAdmin=false,me=null;
+function setMe(m){me=m;isAdmin=!!(m&&m.role==='admin')}
+try{setMe(JSON.parse(sessionStorage.getItem('nchm_me')||'null'))}catch(e){}
+function saveFile(name,text,type='text/csv'){const a=h('a',{href:URL.createObjectURL(new Blob([text],{type})),download:name});document.body.append(a);a.click();a.remove()}
+const authed=()=>!!me;
+const TABS=[['intro','Introduction'],['agenda','Agenda'],['participants','Participants'],['presentations','Presentations'],['manuals','Manuals'],['feedback','Feedback'],['photos','Photos']];
+let cur='intro';
+const fmt=ts=>ts?new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const safeUrl=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('data:'));
+const who=()=>isAdmin&&!me?'Admin':me?me.name:'';
+const say=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className='msg '+(ok?'okc':'err')};
+
+function tabs(){const w=$('#tabs');w.replaceChildren(...TABS.map(([k,l])=>h('button',{class:k===cur?'on':'',onclick:()=>{cur=k;show()}},l)))}
+function show(){tabs();document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===cur));try{history.replaceState(null,'','#'+cur)}catch(e){}
+ renderAll()}
+const locked=()=>h('div',{class:'card empty'},'Please sign in under the ',h('b',{},'Participants'),' tab to view this content.');
+
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';const a=crypto.getRandomValues(new Uint32Array(9));return[...a].map(x=>c[x%c.length]).join('')};
+
+/* ---------- login ---------- */
+$('#loginBtn').onclick=async()=>{
+ const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;
+ if(!u||!p)return say('#loginMsg','Enter your username and password.');
+ if(!db)return say('#loginMsg','The portal is not connected to its data store.');
+ try{const s=await db.doc('users/'+u).get();const d=s.exists&&s.data();
+  if(d&&await sha(d.salt+p)===d.hash){setMe({u,name:d.name,div:d.division,role:d.role||'participant'});sessionStorage.setItem('nchm_me',JSON.stringify(me));say('#loginMsg','');$('#lp').value='';show()}
+  else say('#loginMsg','Incorrect username or password.')
+ }catch(e){say('#loginMsg','Could not sign in. Please try again.')}};
+$('#lp').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click()});
+$('#logoutBtn').onclick=()=>{setMe(null);try{sessionStorage.removeItem('nchm_me')}catch(e){}show()};
+
+function renderParticipants(){
+ $('#loginBox').style.display=authed()?'none':'block';
+ $('#whoBox').style.display=authed()?'block':'none';
+ $('#whoName').textContent=me?me.name:'';
+ $('#whoDiv').textContent=me?(isAdmin?' · administrator':' · '+(me.div||'')):'';
+ $('#adminUsers').style.display=isAdmin?'block':'none';
+ $('#partList').style.display=authed()?'block':'none';
+ if(!authed())return;
+ const rows=[...D.users].sort((a,b)=>a.name.localeCompare(b.name));
+ const t=h('table',{},h('tr',{},h('th',{},'Name'),h('th',{},'Division'),isAdmin?h('th',{},'Username'):null,isAdmin?h('th',{},''):null),
+  ...rows.map(u=>h('tr',{},h('td',{},u.name),h('td',{},u.division||''),isAdmin?h('td',{},u.id):null,
+   isAdmin?h('td',{},u.role==='admin'?h('span',{class:'meta'},'admin'):h('div',{class:'acts'},h('button',{class:'btn alt sm',onclick:()=>resetPw(u)},'Reset password'),delBtn('users',u))):null)));
+ $('#partTbl').replaceChildren(rows.length?t:h('div',{class:'empty'},'No participants yet.'))}
+
+async function putUser(u,name,division,role='participant',pw=genPw()){const salt=uid();await db.doc('users/'+u).set({name,division,role,salt,hash:await sha(salt+pw),ts:Date.now()});return pw}
+async function resetPw(u){try{const pw=await putUser(u.id,u.name,u.division);showCreds([[u.id,u.name,u.division,pw]])}catch(e){}}
+function showCreds(list){
+ const csv='Username,Name,Division,Password\n'+list.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+ $('#credOut').replaceChildren(h('div',{class:'note',style:'margin-top:12px'},'Save these now: passwords cannot be shown again (you can reset them later).'),
+  h('div',{class:'tw'},h('table',{},h('tr',{},...['Username','Name','Password'].map(x=>h('th',{},x))),...list.map(r=>h('tr',{},h('td',{},r[0]),h('td',{},r[1]),h('td',{style:'font-family:monospace'},r[3]))))),
+  h('div',{class:'acts'},h('button',{class:'btn alt sm',style:'margin-top:10px',onclick:()=>navigator.clipboard?.writeText(csv).catch(()=>{})},'Copy as CSV'),
+   h('button',{class:'btn alt sm',style:'margin-top:10px',onclick:()=>saveFile('nchm-workshop-logins.csv',csv)},'Download CSV')))}
+$('#createUsers').onclick=async()=>{
+ const out=[];const lines=$('#bulk').value.split('\n').map(l=>l.trim()).filter(Boolean);
+ for(const l of lines){const[p,n,...d]=l.split(',').map(x=>x.trim());const u=(p||'').toLowerCase();
+  if(!/^[a-z0-9._-]{3,30}$/.test(u)||!n||u==='admin')continue;
+  try{out.push([u,n,d.join(', '),await putUser(u,n,d.join(', '))])}catch(e){}}
+ if(out.length){showCreds(out);$('#bulk').value=''}else $('#credOut').replaceChildren(h('div',{class:'msg err'},'No valid lines. Use: username, Full name, Division (username: 3–30 letters, numbers, . _ -).'))};
+
+/* ---------- generic ---------- */
+function delBtn(coll,it){const b=h('button',{class:'btn del sm'},'Delete');let armed=false;
+ b.onclick=async()=>{if(!armed){armed=true;b.textContent='Click again to confirm';setTimeout(()=>{armed=false;b.textContent='Delete'},4000);return}
+  try{await db.doc(coll+'/'+it.id).delete();if(it.assetId&&assets)assets.delete(it.assetId).catch(()=>{})}catch(e){b.textContent='Failed'}};return b}
+const openLink=(it,label)=>safeUrl(it.url)?h('a',{class:'btn sm',href:it.url,target:'_blank',rel:'noopener'},label):null;
+async function fileRef(fileEl,linkEl){
+ const f=fileEl.files[0],l=linkEl.value.trim();
+ if(f){if(!assets)throw new Error('File upload is not available to you.');const r=await assets.upload(f);return{assetId:r.id,url:r.url,fname:f.name}}
+ if(l){if(!l.startsWith('https://'))throw new Error('Links must start with https://');return{url:l,fname:''}}
+ throw new Error('Choose a file or paste a link.')}
+const upErr=e=>e&&e.code==='unsupported_type'?e.message+' Convert to PDF or share a link instead.':(e&&e.message)||'Upload failed.';
+
+/* ---------- presentations ---------- */
+$('#pAdd').onclick=async()=>{const t=$('#pt').value.trim();if(!t)return say('#pMsg','Add a title.');
+ say('#pMsg','Uploading…',true);
+ try{const r=await fileRef($('#pf'),$('#pl'));await db.doc('presentations/'+uid()).set({title:t,presenter:$('#ps').value.trim(),...r,ts:Date.now()});
+  ['#pt','#ps','#pf','#pl'].forEach(s=>$(s).value='');say('#pMsg','Added.',true)}catch(e){say('#pMsg',upErr(e))}};
+function renderPres(){$('#presAdmin').style.display=isAdmin?'block':'none';
+ const L=$('#presList');if(!authed())return L.replaceChildren(locked());
+ const a=[...D.presentations].sort((x,y)=>y.ts-x.ts);
+ L.replaceChildren(...(a.length?a.map(p=>h('div',{class:'card item'},h('div',{class:'t'},h('b',{},p.title),h('span',{class:'meta'},[p.presenter,p.fname,fmt(p.ts)].filter(Boolean).join(' · '))),
+  h('div',{class:'acts'},openLink(p,'Open'),isAdmin?delBtn('presentations',p):null))):[h('div',{class:'card empty'},'No presentations shared yet.')]))}
+
+/* ---------- manuals + gaps ---------- */
+$('#mAdd').onclick=async()=>{const t=$('#mt').value.trim();if(!t)return say('#mMsg','Add a manual title.');
+ say('#mMsg','Uploading…',true);
+ try{const r=await fileRef($('#mf'),$('#ml'));await db.doc('manuals/'+uid()).set({title:t,division:$('#md').value.trim(),version:$('#mv').value.trim(),status:$('#mst').value,...r,ts:Date.now()});
+  ['#mt','#md','#mv','#mf','#ml'].forEach(s=>$(s).value='');say('#mMsg','Uploaded.',true)}catch(e){say('#mMsg',upErr(e))}};
+function syncSelect(sel,opts,first){const v=sel.value;sel.replaceChildren(...opts.map(([val,l])=>h('option',{value:val},l)));if([...sel.options].some(o=>o.value===v))sel.value=v}
+const gapCount=id=>D.gaps.filter(g=>g.manualId===id).length;
+function renderManuals(){$('#manAdmin').style.display=isAdmin?'block':'none';
+ const L=$('#manList');
+ if(!authed()){L.replaceChildren(locked());$('#gapList').replaceChildren();return}
+ const divs=[...new Set(D.manuals.map(m=>m.division).filter(Boolean))].sort();
+ syncSelect($('#mfilter'),[['','All divisions'],...divs.map(d=>[d,d])]);
+ syncSelect($('#gm'),[['','General / not specific to one manual'],...D.manuals.map(m=>[m.id,m.title])]);
+ const f=$('#mfilter').value;
+ const a=D.manuals.filter(m=>!f||m.division===f).sort((x,y)=>(x.division||'').localeCompare(y.division||'')||x.title.localeCompare(y.title));
+ L.replaceChildren(...(a.length?a.map(m=>h('div',{class:'card item'},h('div',{class:'t'},h('b',{},m.title),
+  h('div',{class:'meta'},[m.division,m.version,fmt(m.ts)].filter(Boolean).join(' · ')),
+  h('div',{style:'margin-top:6px'},h('span',{class:'pill'+(m.status==='Newly developed'?' new':'')},m.status||'Reviewed'),' ',h('span',{class:'meta'},gapCount(m.id)+' gap/improvement note(s)'))),
+  h('div',{class:'acts'},openLink(m,'Open / download'),isAdmin?delBtn('manuals',m):null))):[h('div',{class:'card empty'},'No manuals uploaded yet.')]));
+ const mt=Object.fromEntries(D.manuals.map(m=>[m.id,m.title]));
+ const g=[...D.gaps].sort((x,y)=>y.ts-x.ts);
+ $('#gapList').replaceChildren(...(g.length?g.map(x=>h('div',{class:'card'},h('div',{class:'item'},h('div',{class:'t'},
+  h('span',{class:'pill gap'},x.type),' ',h('b',{style:'display:inline'},mt[x.manualId]||'General')),
+  isAdmin||(me&&me.u===x.by)?delBtn('gaps',x):null),
+  h('p',{style:'margin:8px 0 4px;white-space:pre-wrap'},x.text),h('div',{class:'meta'},x.author+' · '+fmt(x.ts)))):[h('div',{class:'empty'},'No notes logged yet.')]))}
+$('#mfilter').onchange=renderManuals;
+$('#gAdd').onclick=async()=>{const t=$('#gt').value.trim();if(!t)return say('#gMsg','Describe the gap or improvement.');
+ try{await db.doc('gaps/'+uid()).set({manualId:$('#gm').value,type:$('#gc').value,text:t,author:who(),by:me?me.u:'admin',ts:Date.now()});$('#gt').value='';say('#gMsg','Added to the log.',true)}catch(e){say('#gMsg','Could not save. Please try again.')}};
+
+/* ---------- feedback ---------- */
+$('#fSend').onclick=async()=>{if(!authed())return say('#fMsg','Please sign in first (Participants tab).');
+ const o={r1:$('#fr1').value,r2:$('#fr2').value,r3:$('#fr3').value,t1:$('#ft1').value.trim(),t2:$('#ft2').value.trim(),t3:$('#ft3').value.trim(),t4:$('#ft4').value.trim()};
+ if(!o.t1&&!o.t2&&!o.t3&&!o.t4)return say('#fMsg','Please write at least one comment.');
+ try{await db.doc('feedback/'+uid()).set({...o,author:$('#fanon').checked?'Anonymous':who(),division:$('#fanon').checked?'':(me?me.div:''),ts:Date.now()});
+  ['#ft1','#ft2','#ft3','#ft4'].forEach(s=>$(s).value='');say('#fMsg','Thank you, your feedback has been submitted.',true)}catch(e){say('#fMsg','Could not submit. Please try again.')}};
+function renderFeedback(){$('#fbAdmin').style.display=isAdmin?'block':'none';if(!isAdmin)return;
+ $('#fbN').textContent=D.feedback.length;
+ $('#fbList').replaceChildren(...[...D.feedback].sort((a,b)=>b.ts-a.ts).map(f=>h('div',{class:'card'},
+  h('div',{class:'meta'},f.author+(f.division?' · '+f.division:'')+' · '+fmt(f.ts)+' · Relevance '+f.r1[0]+' · Organisation '+f.r2[0]+' · Portal '+f.r3[0]),
+  ...[['Manuals needing work',f.t1],['Gaps/improvements',f.t2],['FY 2027–28 suggestions',f.t3],['Other',f.t4]].filter(x=>x[1]).map(x=>h('p',{style:'margin:6px 0;white-space:pre-wrap'},h('b',{style:'display:inline'},x[0]+': '),x[1])))))}
+$('#fbCsv').onclick=()=>{const q=x=>'"'+String(x||'').replace(/"/g,'""')+'"';
+ const csv='Date,Name,Division,Relevance,Organisation,Portal,Manuals needing work,Gaps,FY2027-28,Other\n'+D.feedback.map(f=>[new Date(f.ts).toISOString().slice(0,10),f.author,f.division,f.r1,f.r2,f.r3,f.t1,f.t2,f.t3,f.t4].map(q).join(',')).join('\n');
+ saveFile('nchm-workshop-feedback.csv',csv)};
+
+/* ---------- photos ---------- */
+$('#phAdd').onclick=async()=>{const fs=[...$('#phf').files];if(!fs.length)return say('#phMsg','Choose one or more images.');
+ if(!assets)return say('#phMsg','Upload is not available to you.');
+ let n=0;for(const f of fs){say('#phMsg','Uploading '+(n+1)+' of '+fs.length+'…',true);
+  try{const r=await assets.upload(f);await db.doc('photos/'+uid()).set({assetId:r.id,url:r.url,caption:$('#phc').value.trim(),ts:Date.now()});n++}catch(e){say('#phMsg',upErr(e));return}}
+ $('#phf').value='';say('#phMsg',n+' photo(s) added.',true)};
+function renderPhotos(){$('#phAdmin').style.display=isAdmin?'block':'none';
+ const G=$('#phGrid');if(!authed())return G.replaceChildren(locked());
+ const a=[...D.photos].sort((x,y)=>y.ts-x.ts);
+ G.replaceChildren(...(a.length?a.map(p=>h('figure',{},h('a',{href:p.url,target:'_blank',rel:'noopener'},h('img',{src:p.url,alt:p.caption||'Workshop photo',loading:'lazy'})),
+  h('figcaption',{},p.caption||'',isAdmin?h('div',{style:'margin-top:6px'},delBtn('photos',p)):null))):[h('div',{class:'card empty',style:'grid-column:1/-1'},'No photos yet.')]))}
+
+/* ---------- agenda, front page ---------- */
+const MAN='Manuals to be prepared:\n1. Manual on Observation of Cloud. Reference: https://cloudatlas.wmo.int/docs/wmo_407_en-v1.pdf\n2. Manual on Instrument Maintenance / Section SOP (MSD Maintenance; not confirmed)\n3. Cryosphere-related Observation Manual. Reference: https://library.wmo.int/viewer/68660/\n4. Manual on Flood Forecasting and Warning. Reference: https://library.wmo.int/viewer/35881/\n5. SOP on Upper Air Observation';
+const CONT='Continues the group work on the manuals listed on Day 2 at 9:30.';
+const AG0=[
+[1,'09:00','09:30','Opening remarks and overview of workshop objectives','Sherub Phuntsho','','s'],
+[1,'09:30','10:30','Presentation on the Quality Management System (QMS)','Tshering Om','','s'],
+[1,'10:30','11:00','Tea break','','','b'],
+[1,'11:00','12:00','Presentation on WMO manuals and guidelines','Saroj Acharya','','s'],
+[1,'12:00','12:30','Presentation on NCHM manuals and competency framework','Saroj Acharya','','s'],
+[1,'12:30','13:00','Review of the existing manuals','All experts','','s'],
+[1,'13:00','14:00','Lunch break','','','b'],
+[1,'14:00','14:30','Instrument calibration for standardization, and identifying gaps in instrument calibration at NCHM','Tshering Om / Saroj','Discussion: all experts.','s'],
+[1,'14:30','15:30','Presentation on the QMS process carried out in the Aviation Meteorological Section','Ugyen Lhamo & Tshering Dorji','','s'],
+[1,'15:30','16:00','Tea break','','','b'],
+[1,'16:00','17:00','Identify the requirements for NCHM standardization','All experts','','s'],
+[2,'09:00','09:30','Briefing on the manuals to be prepared, and sharing of WMO guidance materials','Saroj Acharya, Tshering Om','','s'],
+[2,'09:30','10:30','Group work: experts work with TSRD to prepare the manuals','All experts, in groups',MAN,'s'],
+[2,'10:30','11:00','Tea break','','','b'],
+[2,'11:00','13:00','Group work (continued)','All experts, in groups',CONT,'s'],
+[2,'13:00','14:00','Lunch break','','','b'],
+[2,'14:00','15:30','Group work (continued)','All experts, in groups',CONT,'s'],
+[2,'15:30','16:00','Tea break','','','b'],
+[2,'16:00','17:00','Group work (continued)','All experts, in groups',CONT,'s'],
+[3,'09:00','10:30','Group work (continued)','All experts, in groups',CONT,'s'],
+[3,'10:30','11:00','Tea break','','','b'],
+[3,'11:00','13:00','Brainstorming session on the manuals required at NCHM','All experts','','s'],
+[3,'13:00','14:00','Lunch break','','','b'],
+[3,'14:00','15:00','Presentation and feedback on the manuals developed','All experts','','s'],
+[3,'15:00','15:30','Tea break','','','b'],
+[3,'15:30','17:00','Presentation and feedback on the draft manuals developed','All experts','','s'],
+[4,'09:00','10:30','Mid-term review for FY 2026–27','All focals','','s'],
+[4,'10:30','11:00','Tea break','','','b'],
+[4,'11:00','13:00','Mid-term review for FY 2026–27 (continued)','All focals','','s'],
+[4,'13:00','14:00','Lunch break','','','b'],
+[4,'14:00','15:00','Activity planning for FY 2027–28','All focals','','s'],
+[4,'15:00','15:30','Tea break','','','b'],
+[4,'15:30','17:00','Activity planning for FY 2027–28 (continued)','All focals','','s']];
+const AGDEF=AG0.map((r,i)=>({id:'d'+r[0]+'-'+String(i).padStart(2,'0'),day:r[0],start:r[1],end:r[2],session:r[3],who:r[4],notes:r[5],kind:r[6]}));
+const EV0={startDate:'2026-12-21',venue:'Lhekphel Hotel, Phuentsholing',calUrl:''};
+const ev=()=>({...EV0,...(D.settings.find(x=>x.id==='event')||{})});
+const pad=n=>String(n).padStart(2,'0');
+const dayDate=n=>{const[y,m,d]=ev().startDate.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n-1))};
+const fmtD=(d,wd)=>d.toLocaleDateString('en-GB',{weekday:wd?'long':undefined,day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const ymd=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate());
+const gcal=(n,s,e,title,det)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+ymd(dayDate(n))+'T'+s.replace(':','')+'00/'+ymd(dayDate(n))+'T'+e.replace(':','')+'00&ctz=Asia/Thimphu&location='+encodeURIComponent(ev().venue)+'&details='+encodeURIComponent(det||'');
+function ics(items){
+ const z=(n,t)=>{const d=dayDate(n),[hh,mm]=t.split(':').map(Number),u=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),hh-6,mm));return u.getUTCFullYear()+pad(u.getUTCMonth()+1)+pad(u.getUTCDate())+'T'+pad(u.getUTCHours())+pad(u.getUTCMinutes())+'00Z'};
+ const q=t=>String(t||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NCHM Workshop//EN',...items.filter(i=>i.kind!=='b').flatMap(i=>['BEGIN:VEVENT','UID:'+i.id+'@nchm-workshop','DTSTAMP:'+z(1,'00:00'),'DTSTART:'+z(i.day,i.start),'DTEND:'+z(i.day,i.end),'SUMMARY:'+q('NCHM Workshop: '+i.session),'LOCATION:'+q(ev().venue),'DESCRIPTION:'+q([i.who,i.notes].filter(Boolean).join('\n')),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
+function lf(t){const o=[];String(t||'').split(/(https:\/\/[^\s)]+)/g).forEach((p,i)=>o.push(i%2?h('a',{href:p,target:'_blank',rel:'noopener'},p.replace(/^https:\/\//,'').slice(0,50)):p));return o}
+const agItems=()=>(D.agenda.length?D.agenda:AGDEF).slice().sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
+let agEdit=null;
+function agReset(){agEdit=null;['#ag_t','#ag_f','#ag_n'].forEach(s=>$(s).value='');$('#agSave').textContent='Add session';$('#agCancel').style.display='none'}
+$('#agCancel').onclick=()=>{agReset();say('#agMsg','',true)};
+$('#agSave').onclick=async()=>{const o={day:+$('#ag_d').value,start:$('#ag_s').value,end:$('#ag_e').value,session:$('#ag_t').value.trim(),who:$('#ag_f').value.trim(),notes:$('#ag_n').value.trim(),kind:$('#ag_k').value};
+ if(!o.session||!o.start||!o.end)return say('#agMsg','Day, start, end and session title are required.');
+ try{await db.doc('agenda/'+(agEdit||uid())).set(o);agReset();say('#agMsg','Saved.',true)}catch(e){say('#agMsg','Could not save.')}};
+$('#agSeed').onclick=async()=>{try{await Promise.all(AGDEF.map(i=>{const{id,...r}=i;return db.doc('agenda/'+id).set(r)}))}catch(e){say('#agMsg','Could not save the agenda.')}};
+function editSess(i){agEdit=i.id;$('#ag_d').value=i.day;$('#ag_s').value=i.start;$('#ag_e').value=i.end;$('#ag_k').value=i.kind||'s';$('#ag_t').value=i.session;$('#ag_f').value=i.who||'';$('#ag_n').value=i.notes||'';$('#agSave').textContent='Update session';$('#agCancel').style.display='';$('#agAdmin').scrollIntoView({behavior:'smooth'})}
+function renderAgenda(){
+ const e=ev(),seeded=D.agenda.length>0,items=agItems();
+ $('#agSub').textContent=e.venue+' · Times are Bhutan Standard Time. This agenda is tentative and may change.';
+ $('#agAdmin').style.display=isAdmin?'block':'none';$('#agSeedBox').style.display=isAdmin&&!seeded?'block':'none';
+ $('#agTools').replaceChildren(h('button',{class:'btn sm',style:'margin-top:0',onclick:()=>saveFile('nchm-workshop-agenda.ics',ics(items),'text/calendar')},'Download calendar file (.ics)'),
+  safeUrl(e.calUrl)&&e.calUrl.startsWith('https://')?h('a',{class:'btn alt sm',href:e.calUrl,target:'_blank',rel:'noopener'},'Open workshop Google Calendar'):null);
+ const days=[...new Set(items.map(i=>i.day))].sort((a,b)=>a-b);
+ $('#agList').replaceChildren(...days.map(n=>{const di=items.filter(i=>i.day===n),s=di[0].start,en=di.map(i=>i.end).sort().pop();
+  const det=di.filter(i=>i.kind!=='b').map(i=>i.start+'–'+i.end+'  '+i.session).join('\n');
+  return h('div',{class:'card'},h('div',{class:'item',style:'margin-bottom:8px'},h('h3',{style:'margin:0'},'Day '+n+' · '+fmtD(dayDate(n),true)),
+   h('a',{class:'btn alt sm',href:gcal(n,s,en,'NCHM Workshop – Day '+n,det),target:'_blank',rel:'noopener'},'Add day to Google Calendar')),
+   h('div',{class:'tw'},h('table',{},h('tr',{},h('th',{},'Time'),h('th',{},'Session'),h('th',{},'Facilitator'),h('th',{},'')),
+    ...di.map(i=>h('tr',{class:i.kind==='b'?'brk':''},h('td',{class:'nw'},i.start+' – '+i.end),
+     h('td',{},h('b',{style:i.kind==='b'?'font-weight:500':''},i.session),i.notes?h('div',{class:'meta',style:'white-space:pre-wrap;margin-top:4px'},lf(i.notes)):null),
+     h('td',{},i.who||''),
+     h('td',{},h('div',{class:'acts'},i.kind==='b'?null:h('a',{class:'btn alt sm',href:gcal(i.day,i.start,i.end,'NCHM Workshop: '+i.session,[i.who,i.notes].filter(Boolean).join('\n')),target:'_blank',rel:'noopener',title:'Add to Google Calendar'},'+ Calendar'),
+      isAdmin&&seeded?h('button',{class:'btn alt sm',onclick:()=>editSess(i)},'Edit'):null,isAdmin&&seeded?delBtn('agenda',i):null)))))))}))}
+function renderIntro(){
+ const e=ev(),items=agItems(),last=Math.max(...items.map(i=>i.day));
+ $('#glance').replaceChildren(h('h3',{},'When and where'),h('p',{style:'margin:0 0 4px'},fmtD(dayDate(1))+' – '+fmtD(dayDate(last))),h('p',{style:'margin:0'},e.venue),
+  h('div',{class:'acts',style:'margin-top:10px'},h('button',{class:'btn sm',style:'margin-top:0',onclick:()=>{cur='agenda';show()}},'View the tentative agenda'),
+   safeUrl(e.calUrl)&&e.calUrl.startsWith('https://')?h('a',{class:'btn alt sm',href:e.calUrl,target:'_blank',rel:'noopener'},'Open Google Calendar'):null));
+ $('#annList').replaceChildren(...D.announcements.slice().sort((a,b)=>b.ts-a.ts).map(a=>h('div',{class:'card'},h('div',{class:'item'},h('div',{class:'t'},h('span',{class:'pill new'},'Announcement'),h('p',{style:'margin:8px 0 2px;white-space:pre-wrap'},lf(a.text)),h('div',{class:'meta'},fmt(a.ts))),isAdmin?delBtn('announcements',a):null))));
+ $('#introAdmin').style.display=isAdmin?'block':'none';
+ if(isAdmin)[['#evs',e.startDate],['#evv',e.venue],['#evc',e.calUrl]].forEach(([s,v])=>{const el=$(s);if(document.activeElement!==el&&el.dataset.d!=='1')el.value=v||''})}
+['#evs','#evv','#evc'].forEach(s=>$(s).addEventListener('input',()=>{$(s).dataset.d='1'}));
+$('#evSave').onclick=async()=>{const c=$('#evc').value.trim();if(c&&!c.startsWith('https://'))return say('#evMsg','The calendar link must start with https://');
+ if(!$('#evs').value||!$('#evv').value.trim())return say('#evMsg','Enter the first day and the venue.');
+ try{await db.doc('settings/event').set({startDate:$('#evs').value,venue:$('#evv').value.trim(),calUrl:c});['#evs','#evv','#evc'].forEach(s=>delete $(s).dataset.d);say('#evMsg','Saved.',true)}catch(e){say('#evMsg','Could not save.')}};
+$('#anAdd').onclick=async()=>{const t=$('#anT').value.trim();if(!t)return say('#anMsg','Write the announcement first.');
+ try{await db.doc('announcements/'+uid()).set({text:t,ts:Date.now()});$('#anT').value='';say('#anMsg','Posted.',true)}catch(e){say('#anMsg','Could not post.')}};
+
+function renderAll(){renderIntro();renderAgenda();renderParticipants();renderPres();renderManuals();renderFeedback();renderPhotos()}
+
+/* ---------- storage backends ---------- */
+function loadScript(src){return new Promise((r,j)=>{const e=document.createElement('script');e.src=src;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
+function localBackend(){
+ const K='nchm_demo_db',F='nchm_demo_files',rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},subs=[];
+ const notify=()=>subs.forEach(f=>f());addEventListener('storage',notify);
+ const snap=(id,d)=>({id,exists:d!==undefined,data:()=>d});
+ const wr=a=>{localStorage.setItem(K,JSON.stringify(a));notify()};
+ return{db:{doc:p=>{const[c,id]=p.split('/');return{
+   get:async()=>snap(id,(rd(K)[c]||{})[id]),
+   set:async d=>{const a=rd(K);(a[c]=a[c]||{})[id]=JSON.parse(JSON.stringify(d));wr(a)},
+   delete:async()=>{const a=rd(K);if(a[c])delete a[c][id];wr(a)}}},
+  collection:c=>({onSnapshot:cb=>{const f=()=>{const o=rd(K)[c]||{};cb({docs:Object.keys(o).map(i=>snap(i,o[i]))})};subs.push(f);f();return()=>{}}})},
+ assets:{upload:f=>new Promise((res,rej)=>{if(f.size>1.5e6)return rej(new Error('Demo mode: files must be under 1.5 MB.'));const r=new FileReader();r.onload=()=>{const id=uid();try{const a=rd(F);a[id]=1;localStorage.setItem(F,JSON.stringify(a))}catch(e){}res({id,url:r.result})};r.readAsDataURL(f)}),delete:async()=>{}}}}
+async function fbBackend(){
+ const v='10.12.2';for(const m of['app','auth','firestore','storage'])await loadScript('https://www.gstatic.com/firebasejs/'+v+'/firebase-'+m+'-compat.js');
+ firebase.initializeApp(CONFIG);await firebase.auth().signInAnonymously();
+ const fs=firebase.firestore(),sto=firebase.storage();
+ return{db:{doc:p=>fs.doc(p),collection:c=>fs.collection(c)},
+  assets:{upload:async f=>{const path='files/'+uid()+'_'+f.name.replace(/[^\w.-]/g,'_');await sto.ref(path).put(f);return{id:path,url:await sto.ref(path).getDownloadURL()}},delete:id=>sto.ref(id).delete()}}}
+
+$('#setupBtn').onclick=async()=>{const p=$('#sp').value;if(p.length<8)return say('#setupMsg','Use at least 8 characters.');
+ try{await putUser('admin','Administrator','NCHM','admin',p);$('#setupBox').style.display='none';$('#sp').value='';setMe({u:'admin',name:'Administrator',div:'NCHM',role:'admin'});sessionStorage.setItem('nchm_me',JSON.stringify(me));show()}catch(e){say('#setupMsg','Could not create the admin account.')}};
+
+/* ---------- start ---------- */
+(async()=>{
+ const hh=location.hash.slice(1);if(TABS.some(t=>t[0]===hh))cur=hh;
+ show();
+ const st=$('#status');
+ try{const b=CONFIG.apiKey?await fbBackend():localBackend();db=b.db;assets=b.assets;
+  if(!CONFIG.apiKey){st.style.display='block';st.textContent='Demo mode: data is stored only in this browser. Add your Firebase config at the top of the script to share it between participants.'}
+ }catch(e){st.style.display='block';st.textContent='Could not connect to the data store. Check the Firebase configuration.';return}
+ try{const a=await db.doc('users/admin').get();$('#setupBox').style.display=a.exists?'none':'block'}catch(e){}
+ for(const c of Object.keys(D))db.collection(c).onSnapshot(sn=>{D[c]=sn.docs.map(d=>({id:d.id,...d.data()}));renderAll()},()=>{});
+})();
+</script>
+</body>
+</html>
